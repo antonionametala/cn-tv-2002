@@ -331,6 +331,20 @@
     }
   });
 
+  // quando o canal roda dentro de outra página (ex.: o site antigo do Lovable), avisa o estado e aceita o Voltar
+  var emMoldura = window.parent && window.parent !== window;
+  function avisarMoldura() {
+    if (!emMoldura) return;
+    var aberto = guiaAberto() || document.getElementById("tarja").classList.contains("on");
+    try { window.parent.postMessage({ tv2002: "estado", aberto: aberto }, "*"); } catch (e) {}
+  }
+  setInterval(avisarMoldura, 500);
+  window.addEventListener("message", function (ev) {
+    var d = ev.data || {};
+    if (d.tv2002 === "voltar") { window.CN2002TV.onBack(); avisarMoldura(); }
+    if (d.tv2002 === "foco") { var b = document.getElementById("btnLigar"); if (!ligado && b) b.focus(); }
+  });
+
   // gancho usado pelo app de Android TV no botão Voltar
   window.CN2002TV = window.CN2002TV || {};
   window.CN2002TV.onBack = function () {
