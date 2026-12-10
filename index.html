@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Canal TV 2002</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4'/%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { --amarelo: #ffd400; --pw: min(100vw, calc(100vh * 4 / 3)); --ph: calc(var(--pw) * 3 / 4); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; }
+  :focus { outline: none; }
+  :focus-visible, .foco:focus { outline: 6px solid var(--amarelo); outline-offset: 4px; }
+  .xadrez { height: 3.2vh; background:
+      conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 6.4vh 6.4vh; }
+
+  /* ---------- tela de ligar ---------- */
+  #ligar { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 5; background: #000; }
+  #ligar .meio { text-align: center; padding: 0 5vw; }
+  #ligar h1 { font-size: 12vh; margin: 0; letter-spacing: -0.02em; }
+  #ligar p { font-family: Arial, sans-serif; font-size: 3.2vh; color: #ccc; margin: 2vh 0 5vh; }
+  button { font: inherit; }
+  #btnLigar { font-size: 4.5vh; padding: 2.2vh 6vh; background: #fff; color: #000; border: 0; border-radius: 1vh; cursor: pointer; }
+
+  /* ---------- palco: player 4:3 centralizado, nada por cima dele ---------- */
+  #palco { position: fixed; left: calc((100vw - var(--pw)) / 2); top: calc((100vh - var(--ph)) / 2);
+    width: var(--pw); height: var(--ph); background: #000; transition: all .35s ease; }
+  #player, #palco iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+  /* marca d'água: na faixa preta lateral, fora do player */
+  #logo { position: fixed; right: 2.2vw; bottom: 4vh; width: min(13vh, calc((100vw - var(--pw)) / 2 - 3vw)); opacity: .8; transition: opacity .4s; }
+  #logo svg { width: 100%; height: auto; display: block; }
+  body.intervalo #logo, body.semfaixa #logo { opacity: 0; }
+
+  /* tarja "Agora / A seguir": na faixa preta esquerda */
+  #tarja { position: fixed; left: 1.6vw; top: 6vh; width: calc((100vw - var(--pw)) / 2 - 3vw); opacity: 0; transition: opacity .5s; }
+  #tarja.on { opacity: 1; }
+  #tarja .rotulo { background: #fff; color: #000; display: inline-block; padding: .4vh 1vh; font-size: 2.2vh; }
+  #tarja .bloco { font-size: 3.2vh; margin: 1vh 0 .6vh; line-height: 1.05; }
+  #tarja .titulo { font-family: Arial, sans-serif; font-size: 2vh; color: #ddd; line-height: 1.25; max-height: 15vh; overflow: hidden; }
+  #tarja .seguir { margin-top: 3vh; font-size: 2vh; color: var(--amarelo); }
+  body.semfaixa #tarja { display: none; }
+  #relogio { position: fixed; left: 1.6vw; bottom: 4vh; font-size: 3vh; color: #fff; opacity: .85; }
+  body.semfaixa #relogio { display: none; }
+
+  /* ---------- guia: o player encolhe e continua tocando; o guia não cobre o player ---------- */
+  #guia { position: fixed; left: 0; top: 0; bottom: 0; width: 55vw; padding: 5vh 3vw; display: none; flex-direction: column; background: #000; }
+  body.guia #guia { display: flex; }
+  body.guia #palco { left: 58vw; top: 8vh; width: 40vw; height: 30vw; }
+  body.guia #logo, body.guia #tarja, body.guia #relogio { display: none; }
+  #guia h2 { margin: 0 0 1vh; font-size: 5vh; }
+  #guia .dica { font-family: Arial, sans-serif; color: #aaa; font-size: 2vh; margin-bottom: 2vh; }
+  #lista { overflow-y: auto; flex: 1; padding: 6px; }
+  .linha { display: flex; gap: 2vw; align-items: baseline; padding: 1.3vh 1.5vw; margin-bottom: .8vh; border: 2px solid #333; border-radius: .8vh; }
+  .linha .hora { font-size: 3vh; width: 9vw; }
+  .linha .nome { font-size: 3vh; }
+  .linha.agora { background: #fff; color: #000; }
+  .linha.agora::after { content: "NO AR"; margin-left: auto; font-size: 1.8vh; background: #000; color: #fff; padding: .4vh .8vh; }
+  #guiaInfo { position: fixed; left: 58vw; top: calc(8vh + 30vw + 3vh); right: 2vw; font-family: Arial, sans-serif; display: none; }
+  body.guia #guiaInfo { display: block; }
+  #guiaInfo .t { font-family: "Arial Black", Arial, sans-serif; font-size: 3vh; }
+  #guiaInfo .s { color: #ccc; font-size: 2.2vh; margin-top: 1vh; }
+
+  #aviso { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); background: #fff; color: #000; padding: 1vh 2vh; font-size: 2.2vh; display: none; z-index: 6; }
+</style>
+</head>
+<body>
+
+<div id="ligar">
+  <div class="xadrez"></div>
+  <div class="meio">
+    <h1>TV 2002</h1>
+    <p>Desenhos, vinhetas e comerciais na grade de 2002, ao vivo pelo horário de Brasília.</p>
+    <button id="btnLigar" class="foco" autofocus>▶ Ligar a TV</button>
+    <p style="font-size:2.2vh;margin-top:4vh">OK: guia de programação &nbsp;·&nbsp; I: o que está passando &nbsp;·&nbsp; Voltar: fechar</p>
+  </div>
+  <div class="xadrez"></div>
+</div>
+
+<div id="palco"><div id="player"></div></div>
+
+<div id="logo" aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    <rect x="0" y="0" width="120" height="120" rx="10" fill="#000" stroke="#fff" stroke-width="5"/>
+    <rect x="16" y="16" width="44" height="40" fill="#fff"/><rect x="60" y="56" width="44" height="40" fill="#fff"/>
+    <text x="38" y="47" font-family="Arial Black,Arial" font-size="30" text-anchor="middle" fill="#000">T</text>
+    <text x="82" y="87" font-family="Arial Black,Arial" font-size="30" text-anchor="middle" fill="#000">V</text>
+    <text x="38" y="87" font-family="Arial Black,Arial" font-size="17" text-anchor="middle" fill="#fff">20</text>
+    <text x="82" y="47" font-family="Arial Black,Arial" font-size="17" text-anchor="middle" fill="#fff">02</text>
+  </svg>
+</div>
+
+<div id="tarja"><span class="rotulo">AGORA</span><div class="bloco" id="tBloco"></div><div class="titulo" id="tTitulo"></div><div class="seguir" id="tSeguir"></div></div>
+<div id="relogio"></div>
+
+<div id="guia" role="dialog" aria-modal="false" aria-label="Guia de programação">
+  <div class="xadrez" style="margin:-5vh -3vw 3vh"></div>
+  <h2>Programação de hoje</h2>
+  <div class="dica">Setas para navegar · Voltar para fechar · horário de Brasília</div>
+  <div id="lista"></div>
+</div>
+<div id="guiaInfo"><div class="t" id="giT"></div><div class="s" id="giS"></div></div>
+<div id="aviso"></div>
+
+<script src="conteudo.js"></script>
+<script>
+(function () {
+  "use strict";
+  var GRADE = window.GRADE, CONT = window.CONTEUDO;
+  var TZ = "America/Sao_Paulo";
+  var player = null, ligado = false, atual = null, fila = [], tocados = [], vigia = null, primeiro = true;
+  var cache = lerCache();
+
+  // ---------------------------------------------------------- relógio de Brasília
+  function minutosBrasilia(d) {
+    var p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(d || new Date());
+    var h = +p.find(function (x) { return x.type === "hour"; }).value % 24;
+    var m = +p.find(function (x) { return x.type === "minute"; }).value;
+    return h * 60 + m;
+  }
+  function paraMin(hhmm) { var a = hhmm.split(":"); return (+a[0]) * 60 + (+a[1]); }
+  var ordenada = GRADE.map(function (b, i) { return { i: i, ini: paraMin(b.h) }; }).sort(function (a, b) { return a.ini - b.ini; });
+  function indiceBloco(min) {
+    var r = ordenada[ordenada.length - 1].i;
+    for (var k = 0; k < ordenada.length; k++) if (ordenada[k].ini <= min) r = ordenada[k].i;
+    return r;
+  }
+  function blocoAgora() { return GRADE[indiceBloco(minutosBrasilia())]; }
+  function proximoBloco() { var i = indiceBloco(minutosBrasilia()); return GRADE[(i + 1) % GRADE.length]; }
+
+  // ---------------------------------------------------------- cache local (durações e playlists)
+  function lerCache() { try { return JSON.parse(localStorage.getItem("tv2002") || "{}"); } catch (e) { return {}; } }
+  function salvar() { try { localStorage.setItem("tv2002", JSON.stringify(cache)); } catch (e) {} }
+  cache.dur = cache.dur || {}; cache.pl = cache.pl || {}; cache.ruins = cache.ruins || {};
+
+  function sorteia(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function chave(e) { return e.v || ("pl:" + e.list); }
+
+  // ---------------------------------------------------------- montagem da programação
+  function escolher(lista) {
+    var ok = lista.filter(function (e) { return !(e.v && cache.ruins[e.v]); });
+    if (!ok.length) ok = lista;
+    var livres = ok.filter(function (e) { return tocados.indexOf(chave(e)) < 0; });
+    return sorteia(livres.length ? livres : ok);
+  }
+  function lembrar(k) { tocados.push(k); if (tocados.length > 6) tocados.shift(); }
+
+  function trecho(lista, segMin, segMax, tipo) {
+    var e = escolher(lista), len = segMin + Math.random() * (segMax - segMin);
+    var d = cache.dur[e.v] || 600;
+    var ini = Math.max(0, Math.floor(Math.random() * Math.max(1, d - len - 5)));
+    return { tipo: tipo, entrada: e, ini: ini, fim: Math.floor(ini + len) };
+  }
+  function montarIntervalo() {
+    fila.push(trecho(CONT.vinhetas, 12, 20, "intervalo"));
+    fila.push(trecho(CONT.comerciais, 90, 150, "intervalo"));
+    fila.push(trecho(CONT.vinhetas, 10, 15, "intervalo"));
+  }
+  function montarPrograma() {
+    var b = blocoAgora();
+    var e = escolher(CONT[b.conteudo] || CONT.boomerang);
+    var p = { tipo: "programa", entrada: e, bloco: b, ini: 0 };
+    if (primeiro && e.v) { // ao ligar a TV, entra "no meio" do programa, como ao vivo
+      var d = cache.dur[e.v] || 420;
+      p.ini = Math.floor(Math.random() * d * 0.6);
+    }
+    primeiro = false;
+    fila.push(p);
+  }
+  function proximo() {
+    if (!fila.length) {
+      if (atual && atual.tipo === "programa") montarIntervalo();
+      montarPrograma();
+    }
+    tocar(fila.shift());
+  }
+
+  // ---------------------------------------------------------- player oficial do YouTube
+  function tocar(item) {
+    atual = item;
+    clearTimeout(vigia);
+    document.body.classList.toggle("intervalo", item.tipo === "intervalo");
+    var e = item.entrada;
+    lembrar(chave(e));
+    if (e.list) {
+      var ids = cache.pl[e.list];
+      if (ids && ids.length) {
+        e = { v: sorteia(ids) }; item.entrada = e;
+      } else {
+        item.esperandoLista = e.list;
+        player.cuePlaylist({ list: e.list, listType: "playlist" });
+        vigia = setTimeout(pular, 12000);
+        return;
+      }
+    }
+    var op = { videoId: e.v, startSeconds: item.ini || 0 };
+    if (item.fim) op.endSeconds = item.fim;
+    player.loadVideoById(op);
+    vigia = setTimeout(pular, 15000); // não começou em 15 s: pula
+  }
+  function pular() { proximo(); }
+
+  function aoMudarEstado(ev) {
+    var s = ev.data;
+    if (s === YT.PlayerState.CUED && atual && atual.esperandoLista) {
+      var ids = (player.getPlaylist() || []).slice();
+      if (ids.length) { cache.pl[atual.esperandoLista] = ids; salvar(); }
+      atual.esperandoLista = null;
+      if (!ids.length) return pular();
+      atual.entrada = { v: sorteia(ids) };
+      clearTimeout(vigia);
+      player.loadVideoById({ videoId: atual.entrada.v, startSeconds: 0 });
+      vigia = setTimeout(pular, 15000);
+      return;
+    }
+    if (s === YT.PlayerState.PLAYING) {
+      clearTimeout(vigia);
+      var v = atual && atual.entrada && atual.entrada.v, d = player.getDuration();
+      if (v && d > 0 && cache.dur[v] !== Math.round(d)) { cache.dur[v] = Math.round(d); salvar(); }
+      if (atual && atual.tipo === "programa" && !atual.anunciado) { atual.anunciado = true; mostrarTarja(); }
+    }
+    if (s === YT.PlayerState.ENDED) proximo();
+  }
+  function aoErro(ev) {
+    // 100: removido · 101/150: dono não permite incorporar · 2/5: inválido
+    var v = atual && atual.entrada && atual.entrada.v;
+    if (v && (ev.data === 100 || ev.data === 101 || ev.data === 150)) { cache.ruins[v] = 1; salvar(); }
+    clearTimeout(vigia);
+    setTimeout(proximo, 400);
+  }
+
+  function criarPlayer() {
+    player = new YT.Player("player", {
+      width: "100%", height: "100%",
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3,
+        origin: location.origin, widget_referrer: location.href },
+      events: {
+        onReady: function () { player.unMute(); player.setVolume(100); proximo(); },
+        onStateChange: aoMudarEstado,
+        onError: aoErro
+      }
+    });
+  }
+  function carregarApi(cb) {
+    if (window.YT && YT.Player) return cb();
+    window.onYouTubeIframeAPIReady = cb;
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = function () { aviso("Não consegui falar com o YouTube. Confira a internet."); };
+    document.head.appendChild(s);
+  }
+
+  // ---------------------------------------------------------- tarja, relógio, guia
+  var tarjaTimer = null;
+  function mostrarTarja() {
+    var b = blocoAgora(), n = proximoBloco();
+    var titulo = "";
+    try { titulo = (player.getVideoData() || {}).title || ""; } catch (e) {}
+    document.getElementById("tBloco").textContent = b.nome;
+    document.getElementById("tTitulo").textContent = titulo;
+    document.getElementById("tSeguir").textContent = "A SEGUIR " + n.h + " · " + n.nome;
+    var t = document.getElementById("tarja");
+    t.classList.add("on");
+    clearTimeout(tarjaTimer);
+    tarjaTimer = setTimeout(function () { t.classList.remove("on"); }, 9000);
+    atualizarGuiaInfo();
+  }
+  function relogio() {
+    var m = minutosBrasilia();
+    document.getElementById("relogio").textContent =
+      String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    document.body.classList.toggle("semfaixa", (window.innerWidth - window.innerHeight * 4 / 3) < window.innerWidth * 0.12);
+  }
+
+  function montarGuia() {
+    var lista = document.getElementById("lista"), agora = indiceBloco(minutosBrasilia());
+    lista.innerHTML = "";
+    ordenada.forEach(function (o) {
+      var b = GRADE[o.i], div = document.createElement("div");
+      div.className = "linha foco" + (o.i === agora ? " agora" : "");
+      div.tabIndex = 0;
+      div.innerHTML = '<span class="hora"></span><span class="nome"></span>';
+      div.firstChild.textContent = b.h; div.lastChild.textContent = b.nome;
+      lista.appendChild(div);
+    });
+    var a = lista.querySelector(".agora") || lista.firstChild;
+    a.focus(); a.scrollIntoView({ block: "center" });
+  }
+  function atualizarGuiaInfo() {
+    var titulo = "";
+    try { titulo = (player.getVideoData() || {}).title || ""; } catch (e) {}
+    document.getElementById("giT").textContent = document.body.classList.contains("intervalo") ? "Intervalo" : blocoAgora().nome;
+    document.getElementById("giS").textContent = titulo;
+  }
+  function guiaAberto() { return document.body.classList.contains("guia"); }
+  function abrirGuia() { document.body.classList.add("guia"); montarGuia(); atualizarGuiaInfo(); }
+  function fecharGuia() { document.body.classList.remove("guia"); document.activeElement && document.activeElement.blur(); }
+
+  function aviso(txt) {
+    var a = document.getElementById("aviso"); a.textContent = txt; a.style.display = "block";
+    setTimeout(function () { a.style.display = "none"; }, 6000);
+  }
+
+  // ---------------------------------------------------------- controle remoto / teclado
+  function moverFoco(delta) {
+    var itens = Array.prototype.slice.call(document.querySelectorAll("#lista .linha"));
+    var i = itens.indexOf(document.activeElement);
+    var j = Math.max(0, Math.min(itens.length - 1, (i < 0 ? 0 : i + delta)));
+    itens[j].focus(); itens[j].scrollIntoView({ block: "nearest" });
+  }
+  document.addEventListener("keydown", function (ev) {
+    var k = ev.key;
+    if (!ligado) return; // antes de ligar, o OK aciona o botão normalmente
+    if (guiaAberto()) {
+      if (k === "ArrowDown") { moverFoco(1); ev.preventDefault(); }
+      else if (k === "ArrowUp") { moverFoco(-1); ev.preventDefault(); }
+      else if (k === "Escape" || k === "Backspace" || k === "GoBack" || k === "BrowserBack" ||
+               k === "g" || k === "G" || k === "ArrowLeft") { fecharGuia(); ev.preventDefault(); }
+      return;
+    }
+    if (k === "Enter" || k === " " || k === "g" || k === "G" || k === "ArrowUp" || k === "ArrowDown" || k === "ContextMenu") {
+      abrirGuia(); ev.preventDefault();
+    } else if (k === "i" || k === "I" || k === "Info" || k === "ArrowLeft" || k === "ArrowRight") {
+      mostrarTarja(); ev.preventDefault();
+    } else if (k === "Escape") {
+      var t = document.getElementById("tarja");
+      if (t.classList.contains("on")) { t.classList.remove("on"); ev.preventDefault(); }
+    }
+  });
+
+  // gancho usado pelo app de Android TV no botão Voltar
+  window.CN2002TV = window.CN2002TV || {};
+  window.CN2002TV.onBack = function () {
+    if (guiaAberto()) { fecharGuia(); return true; }
+    var t = document.getElementById("tarja");
+    if (t.classList.contains("on")) { t.classList.remove("on"); return true; }
+    return false;
+  };
+
+  // ---------------------------------------------------------- ligar a TV (ação do usuário libera o som)
+  function ligar() {
+    if (ligado) return;
+    ligado = true;
+    document.getElementById("ligar").style.display = "none";
+    carregarApi(criarPlayer);
+  }
+  document.getElementById("btnLigar").addEventListener("click", ligar);
+  window.addEventListener("load", function () { document.getElementById("btnLigar").focus(); });
+  relogio(); setInterval(relogio, 15000);
+  window.addEventListener("resize", relogio);
+
+  // para testes
+  window.__tv = { indiceBloco: indiceBloco, minutosBrasilia: minutosBrasilia, abrirGuia: abrirGuia, fecharGuia: fecharGuia,
+    estado: function () { return { ligado: ligado, guia: guiaAberto(), atual: atual && atual.tipo }; } };
+})();
+</script>
+</body>
+</html>
