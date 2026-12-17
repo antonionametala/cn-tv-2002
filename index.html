@@ -46,8 +46,8 @@
   #player, #palco iframe { width: 100%; height: 100%; display: block; border: 0; }
 
   /* marca d'água: na faixa preta lateral, fora do player */
-  #logo { position: fixed; right: 2.2vw; bottom: 4vh; width: min(14vh, calc((100vw - var(--pw)) / 2 - 3vw)); opacity: .85; transition: opacity .4s; }
-  #logo svg { width: 100%; height: auto; display: block; }
+  #logo { position: fixed; right: 1.5vw; bottom: 4vh; width: min(26vh, calc((100vw - var(--pw)) / 2 - 2vw)); opacity: .85; transition: opacity .4s; }
+  #logo img { width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px #fff; }
   body.intervalo #logo { opacity: 0; }
 
   /* tarja "Agora / A seguir": na faixa preta esquerda */
@@ -112,17 +112,7 @@
 
 <div id="palco"><div id="player"></div></div>
 
-<div id="logo" aria-hidden="true">
-  <svg viewBox="0 0 120 84">
-    <g font-family="Arial Black,Arial" font-size="30" text-anchor="middle">
-      <rect x="0" y="0" width="40" height="40" fill="#000" stroke="#fff" stroke-width="3"/><text x="20" y="31" fill="#fff">C</text>
-      <rect x="40" y="0" width="40" height="40" fill="#fff"/><text x="60" y="31" fill="#000">N</text>
-      <rect x="0" y="44" width="40" height="40" fill="#fff"/><text x="20" y="75" fill="#000">O</text>
-      <rect x="40" y="44" width="40" height="40" fill="#000" stroke="#fff" stroke-width="3"/><text x="60" y="75" fill="#fff">L</text>
-      <rect x="80" y="44" width="40" height="40" fill="#fff"/><text x="100" y="75" fill="#000">D</text>
-    </g>
-  </svg>
-</div>
+<div id="logo" aria-hidden="true"><img src="logo-cn.png?v=1" alt=""></div>
 <div id="tarja"><span class="rotulo">AGORA</span><div class="bloco" id="tBloco"></div><div class="titulo" id="tTitulo"></div><div class="seguir" id="tSeguir"></div></div>
 <div id="relogio"></div>
 
