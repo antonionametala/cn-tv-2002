@@ -8,7 +8,7 @@
 window.CONTEUDO = {
   // Só desenhos e versões que passavam em 2002 (episódios clássicos originais).
   // Nada de reboots (Meninas Superpoderosas 2016, Looney Tunes Cartoons, Tom & Jerry Show, Os Rubbles etc.).
-  // "(EN)" = episódio original da época, em inglês, do canal oficial (não achei dublagem clássica oficial).
+  // Só versões DUBLADAS em português.
   pequenino: [
     { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8", n: "Baby Looney Tunes" }              // Baby Looney Tunes (2002)
   ],
@@ -28,18 +28,11 @@ window.CONTEUDO = {
   cartoons: [
     { v: "d99lVZXc56U", n: "O Laboratório de Dexter" }, { v: "-59ZNDmBjNA", n: "O Laboratório de Dexter" },
     { v: "rAxePCJrblM", n: "O Laboratório de Dexter" },
-    { list: "PLToQtMHGzmM2qokG8kDzz2YM-0N077nt7", n: "O Laboratório de Dexter" },        // oficial Cartoon Cartoons (EN)
-    { v: "inMCrHPk4zk", n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA", n: "Coragem, o Cão Covarde" },
-    { list: "PLToQtMHGzmM0TTzBSVOfxrU-pgAZm6nlK", n: "Coragem, o Cão Covarde" },         // oficial (EN)
-    { v: "dqcE-T_GSG4", n: "As Meninas Superpoderosas" },                               // clássico 1998-2004, canal oficial (EN)
-    { v: "iw-jY7_tCQE", n: "As Meninas Superpoderosas" }, { v: "c0KlvkCKpE4", n: "As Meninas Superpoderosas" },
-    { list: "PLToQtMHGzmM30GdiILncEt4pET9bJUg26", n: "A Vaca e o Frango" },              // oficial (EN)
-    { list: "PLToQtMHGzmM0nk2wafaUSSqI38lgzaO-A", n: "Du, Dudu e Edu" }                  // oficial (EN)
+    { v: "inMCrHPk4zk", n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA", n: "Coragem, o Cão Covarde" }
   ],
   acao: [
     { v: "LhG4U9alPwk", n: "Batman: A Série Animada" },                                 // Batman: A Série Animada (1992)
-    { v: "0n-_kw1uMTY", n: "Os Cavaleiros do Zodíaco" },                                // Cavaleiros do Zodíaco (1986)
-    { v: "nj9rsXMvzr0", n: "Jonny Quest" }                                              // Jonny Quest (1964), oficial (EN)
+    { v: "0n-_kw1uMTY", n: "Os Cavaleiros do Zodíaco" }                                 // Cavaleiros do Zodíaco (1986)
   ],
   filmes: [
     { v: "n3cOECGeRM8", n: "A Viagem de Dexter" },                                      // A Viagem de Dexter (1999), dublado
