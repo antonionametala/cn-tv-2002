@@ -6,36 +6,49 @@
 //  Vídeo que sair do ar ou não permitir incorporação é pulado sozinho.
 // ============================================================================
 window.CONTEUDO = {
-  // Só desenhos clássicos (anos 60 a 2000). Nada de versões novas.
+  // Só desenhos e versões que passavam em 2002 (episódios clássicos originais).
+  // Nada de reboots (Meninas Superpoderosas 2016, Looney Tunes Cartoons, Tom & Jerry Show, Os Rubbles etc.).
+  // "(EN)" = episódio original da época, em inglês, do canal oficial (não achei dublagem clássica oficial).
   pequenino: [
-    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8" , n: "Baby Looney Tunes" }, // Baby Looney Tunes (2002)
-    { v: "ceLzXf16j4Q" , n: "Baby Looney Tunes" }
+    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8", n: "Baby Looney Tunes" }              // Baby Looney Tunes (2002)
   ],
   boomerang: [
-    { v: "HJ_cEKJHJEU" , n: "Tom e Jerry" }, { v: "cUtsXrpS5uc" , n: "Tom e Jerry" },                     // Tom e Jerry clássico
-    { v: "IWQsSYwMN_Q" , n: "Os Flintstones" }, { v: "T2Xgiuz5BzA" , n: "Os Flintstones" }, { v: "8jzDrV52pAI" , n: "Os Flintstones" }, { v: "GXU67IEKuqA" , n: "Os Flintstones" }, // Os Flintstones
-    { v: "4OcDrCLXgyE" , n: "Os Rubbles" }                                               // Os Rubbles
+    { v: "HJ_cEKJHJEU", n: "Tom e Jerry" },                                             // Tom e Jerry clássico
+    { v: "sHO6KMtBJkg", n: "Tom e Jerry" }, { v: "v74vhVyU51I", n: "Tom e Jerry" },     // WB Kids Brasil: curtas clássicos dublados
+    { v: "Hd0v0tVyNb8", n: "Tom e Jerry" }, { v: "KDyBptr4v94", n: "Tom e Jerry" },
+    { v: "IWQsSYwMN_Q", n: "Os Flintstones" }, { v: "T2Xgiuz5BzA", n: "Os Flintstones" }, // Os Flintstones (1960)
+    { v: "8jzDrV52pAI", n: "Os Flintstones" }, { v: "GXU67IEKuqA", n: "Os Flintstones" }
   ],
   acme: [
-    { v: "rO7YhuWNr4k" , n: "Pernalonga" }, { v: "ljplx8kdrFk" , n: "Looney Tunes" }, { v: "em3ipRaORxE" , n: "Looney Tunes" }, { v: "1JUo0sxVGNQ" , n: "Looney Tunes" },
-    { v: "YH7LxrKir0c" , n: "Pernalonga" }, { v: "dsHnuwVP5ms" , n: "Pernalonga" }, { v: "ltW0rfAw1QA" , n: "Patolino" }   // Looney Tunes, dublagem antiga
+    { v: "rO7YhuWNr4k", n: "Pernalonga" }, { v: "ljplx8kdrFk", n: "Looney Tunes" },     // Looney Tunes clássico, dublagem antiga
+    { v: "em3ipRaORxE", n: "Looney Tunes" }, { v: "1JUo0sxVGNQ", n: "Looney Tunes" },
+    { v: "YH7LxrKir0c", n: "Pernalonga" }, { v: "ltW0rfAw1QA", n: "Patolino" },
+    { v: "hvs_bVpVWcA", n: "Looney Tunes" }, { v: "btslOSo8MqE", n: "Pernalonga" }
   ],
   cartoons: [
-    { list: "PLkA_8SodsW3dBobIrQ8HGsZjf-gewy0qp" , n: "As Meninas Superpoderosas" },                   // Meninas Superpoderosas (1998-2005)
-    { v: "f0gNLcpfnB0" , n: "O Laboratório de Dexter" }, { v: "d99lVZXc56U" , n: "O Laboratório de Dexter" }, { v: "-59ZNDmBjNA" , n: "O Laboratório de Dexter" }, { v: "rAxePCJrblM" , n: "O Laboratório de Dexter" }, // Laboratório de Dexter
-    { v: "inMCrHPk4zk" , n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA" , n: "Coragem, o Cão Covarde" }                         // Coragem, o Cão Covarde
+    { v: "d99lVZXc56U", n: "O Laboratório de Dexter" }, { v: "-59ZNDmBjNA", n: "O Laboratório de Dexter" },
+    { v: "rAxePCJrblM", n: "O Laboratório de Dexter" },
+    { list: "PLToQtMHGzmM2qokG8kDzz2YM-0N077nt7", n: "O Laboratório de Dexter" },        // oficial Cartoon Cartoons (EN)
+    { v: "inMCrHPk4zk", n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA", n: "Coragem, o Cão Covarde" },
+    { list: "PLToQtMHGzmM0TTzBSVOfxrU-pgAZm6nlK", n: "Coragem, o Cão Covarde" },         // oficial (EN)
+    { v: "dqcE-T_GSG4", n: "As Meninas Superpoderosas" },                               // clássico 1998-2004, canal oficial (EN)
+    { v: "iw-jY7_tCQE", n: "As Meninas Superpoderosas" }, { v: "c0KlvkCKpE4", n: "As Meninas Superpoderosas" },
+    { list: "PLToQtMHGzmM30GdiILncEt4pET9bJUg26", n: "A Vaca e o Frango" },              // oficial (EN)
+    { list: "PLToQtMHGzmM0nk2wafaUSSqI38lgzaO-A", n: "Du, Dudu e Edu" }                  // oficial (EN)
   ],
   acao: [
-    { v: "LhG4U9alPwk" , n: "Batman: A Série Animada" },                                              // Batman: A Série Animada
-    { v: "0n-_kw1uMTY" , n: "Os Cavaleiros do Zodíaco" }                                               // Cavaleiros do Zodíaco
+    { v: "LhG4U9alPwk", n: "Batman: A Série Animada" },                                 // Batman: A Série Animada (1992)
+    { v: "0n-_kw1uMTY", n: "Os Cavaleiros do Zodíaco" },                                // Cavaleiros do Zodíaco (1986)
+    { v: "nj9rsXMvzr0", n: "Jonny Quest" }                                              // Jonny Quest (1964), oficial (EN)
   ],
   filmes: [
-    { v: "9Mpx3p8L5Eo" , n: "A Viagem de Dexter" },                                              // A Viagem de Dexter (1999)
-    { v: "mKhEEFyCMik" , n: "Os Contos de Natal do Pernalonga" },                                              // Contos de Natal do Pernalonga (1979)
-    { v: "8ryl2cD8KLk" , n: "Cavaleiros do Zodíaco: Saga do Santuário" }                                               // Cavaleiros: Saga do Santuário
+    { v: "n3cOECGeRM8", n: "A Viagem de Dexter" },                                      // A Viagem de Dexter (1999), dublado
+    { v: "mKhEEFyCMik", n: "Os Contos de Natal do Pernalonga" },                        // 1979
+    { v: "vbJJqsRvc3c", n: "Pernalonga e Papa-Léguas: O Filme" },                       // 1979
+    { v: "8ryl2cD8KLk", n: "Cavaleiros do Zodíaco: Saga do Santuário" }
   ],
   toonami: [
-    { v: "0n-_kw1uMTY" , n: "Os Cavaleiros do Zodíaco" }, { v: "LhG4U9alPwk" , n: "Batman: A Série Animada" }
+    { v: "0n-_kw1uMTY", n: "Os Cavaleiros do Zodíaco" }, { v: "LhG4U9alPwk", n: "Batman: A Série Animada" }
   ],
   // Intervalos: só coletâneas de comerciais de PRODUTOS dos anos 2000 (sem chamadas de outros desenhos).
   // As vinhetas "Agora", "A seguir" e "Já volta" são desenhadas pelo próprio site, a partir da grade.

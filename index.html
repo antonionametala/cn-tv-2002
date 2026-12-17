@@ -136,7 +136,7 @@
 <div id="vinheta" aria-live="polite"><div class="xadrez"></div><div class="meio"><span class="rot" id="vRot"></span><div class="nome" id="vNome"></div><div class="sub" id="vSub"></div></div><div class="xadrez"></div></div>
 <div id="aviso"></div>
 
-<script src="conteudo.js"></script>
+<script src="conteudo.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -228,19 +228,26 @@
       var n = Math.round(d / 660); // segmentos de ~11 min
       for (var k = 1; k < n; k++) pts.push(Math.round(d * k / n));
     }
-    item.quebras = pts.filter(function (t) { return t > (item.ini || 0) + 60 && t < d - 60; });
+    // Coletânea longa (mais de 40 min) fora do Teatro Cartoon: passa só um "episódio" de ~22 min dela.
+    if (!item.corte && !item.retomada && d > 2400 && item.bloco && item.bloco.conteudo !== "filmes") {
+      if (!item.ini || item.ini > d - 1500) { item.ini = Math.floor(Math.random() * (d - 1500)); try { player.seekTo(item.ini, true); } catch (x) {} }
+      item.corte = item.ini + 1320;
+      if (!(e && e.b && e.b.length)) pts = [item.ini + 660];
+    }
+    item.quebras = pts.filter(function (t) { return t > (item.ini || 0) + 60 && t < d - 60 && (!item.corte || t < item.corte - 60); });
     clearInterval(relogioQuebra);
     relogioQuebra = setInterval(function () { checarQuebra(item); }, 1000);
   }
   function checarQuebra(item) {
-    if (atual !== item || !item.quebras || !item.quebras.length) return;
+    if (atual !== item) return;
     var t = 0; try { t = player.getCurrentTime(); } catch (e) { return; }
-    if (t < item.quebras[0]) return;
+    if (item.corte && t >= item.corte) { clearInterval(relogioQuebra); return proximo(); }
+    if (!item.quebras || !item.quebras.length || t < item.quebras[0]) return;
     item.quebras.shift();
     clearInterval(relogioQuebra);
     var b = item.bloco, nome = nomeDe(item.entrada, b);
     var volta = { tipo: "programa", entrada: item.entrada, bloco: b, ini: Math.max(0, Math.floor(t) - 2),
-                  quebras: item.quebras, anunciado: true, retomada: true };
+                  quebras: item.quebras, corte: item.corte, anunciado: true, retomada: true };
     fila.unshift(
       vinheta("JÁ VOLTA", nome, b.nome, 4),
       trecho(CONT.comerciais, 60, 110, "intervalo"),
