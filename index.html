@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Cartoon Netold</title>
+<title>Cartoon Network 00s</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4'/%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root { --amarelo: #ffd400; --pw: min(76vw, calc(100vh * 4 / 3)); --ph: calc(var(--pw) * 3 / 4); }
@@ -16,7 +16,9 @@
   .xadrez { height: 3.2vh; background:
       conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 6.4vh 6.4vh; }
 
-  /* ---------- tela inicial: Cartoon Netold ---------- */
+  /* ---------- tela inicial: Cartoon Network 00s ---------- */
+  .marca img { width: min(74vh, 80vw); height: auto; display: block; animation: entra .6s ease-out both; }
+  @keyframes entra { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
   #ligar { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh;
     background: conic-gradient(#111 25%, #000 0 50%, #111 0 75%, #000 0) 0 0 / 16vh 16vh; animation: fundo 8s linear infinite; }
   @keyframes fundo { to { background-position: 16vh 16vh; } }
@@ -98,10 +100,7 @@
 <body>
 
 <div id="ligar">
-  <div class="marca" aria-label="Cartoon Netold">
-    <div class="linha2"><span>C</span><span>A</span><span>R</span><span>T</span><span>O</span><span>O</span><span>N</span></div>
-    <div class="linha2 b"><span>N</span><span>E</span><span>T</span><span>O</span><span>L</span><span>D</span></div>
-  </div>
+  <div class="marca" aria-label="Cartoon Network 00s"><img src="logo-home.png?v=1" alt="Cartoon Network 00s"></div>
   <div class="info">
     <div><small>NO AR AGORA</small><b id="hAgora"></b><i id="hAgoraH"></i></div>
     <div><small>A SEGUIR</small><b id="hSeguir"></b><i id="hSeguirH"></i></div>
