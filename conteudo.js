@@ -8,43 +8,44 @@
 window.CONTEUDO = {
   // Só desenhos clássicos (anos 60 a 2000). Nada de versões novas.
   pequenino: [
-    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8" }, // Baby Looney Tunes (2002)
-    { v: "ceLzXf16j4Q" }
+    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8" , n: "Baby Looney Tunes" }, // Baby Looney Tunes (2002)
+    { v: "ceLzXf16j4Q" , n: "Baby Looney Tunes" }
   ],
   boomerang: [
-    { v: "HJ_cEKJHJEU" }, { v: "cUtsXrpS5uc" },                     // Tom e Jerry clássico
-    { v: "IWQsSYwMN_Q" }, { v: "T2Xgiuz5BzA" }, { v: "8jzDrV52pAI" }, { v: "GXU67IEKuqA" }, // Os Flintstones
-    { v: "4OcDrCLXgyE" }                                               // Os Rubbles
+    { v: "HJ_cEKJHJEU" , n: "Tom e Jerry" }, { v: "cUtsXrpS5uc" , n: "Tom e Jerry" },                     // Tom e Jerry clássico
+    { v: "IWQsSYwMN_Q" , n: "Os Flintstones" }, { v: "T2Xgiuz5BzA" , n: "Os Flintstones" }, { v: "8jzDrV52pAI" , n: "Os Flintstones" }, { v: "GXU67IEKuqA" , n: "Os Flintstones" }, // Os Flintstones
+    { v: "4OcDrCLXgyE" , n: "Os Rubbles" }                                               // Os Rubbles
   ],
   acme: [
-    { v: "rO7YhuWNr4k" }, { v: "ljplx8kdrFk" }, { v: "em3ipRaORxE" }, { v: "1JUo0sxVGNQ" },
-    { v: "YH7LxrKir0c" }, { v: "dsHnuwVP5ms" }, { v: "ltW0rfAw1QA" }   // Looney Tunes, dublagem antiga
+    { v: "rO7YhuWNr4k" , n: "Pernalonga" }, { v: "ljplx8kdrFk" , n: "Looney Tunes" }, { v: "em3ipRaORxE" , n: "Looney Tunes" }, { v: "1JUo0sxVGNQ" , n: "Looney Tunes" },
+    { v: "YH7LxrKir0c" , n: "Pernalonga" }, { v: "dsHnuwVP5ms" , n: "Pernalonga" }, { v: "ltW0rfAw1QA" , n: "Patolino" }   // Looney Tunes, dublagem antiga
   ],
   cartoons: [
-    { list: "PLkA_8SodsW3dBobIrQ8HGsZjf-gewy0qp" },                   // Meninas Superpoderosas (1998-2005)
-    { v: "f0gNLcpfnB0" }, { v: "d99lVZXc56U" }, { v: "-59ZNDmBjNA" }, { v: "rAxePCJrblM" }, // Laboratório de Dexter
-    { v: "inMCrHPk4zk" }, { v: "Dkf6fRQkshA" }                         // Coragem, o Cão Covarde
+    { list: "PLkA_8SodsW3dBobIrQ8HGsZjf-gewy0qp" , n: "As Meninas Superpoderosas" },                   // Meninas Superpoderosas (1998-2005)
+    { v: "f0gNLcpfnB0" , n: "O Laboratório de Dexter" }, { v: "d99lVZXc56U" , n: "O Laboratório de Dexter" }, { v: "-59ZNDmBjNA" , n: "O Laboratório de Dexter" }, { v: "rAxePCJrblM" , n: "O Laboratório de Dexter" }, // Laboratório de Dexter
+    { v: "inMCrHPk4zk" , n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA" , n: "Coragem, o Cão Covarde" }                         // Coragem, o Cão Covarde
   ],
   acao: [
-    { v: "LhG4U9alPwk" },                                              // Batman: A Série Animada
-    { v: "0n-_kw1uMTY" }                                               // Cavaleiros do Zodíaco
+    { v: "LhG4U9alPwk" , n: "Batman: A Série Animada" },                                              // Batman: A Série Animada
+    { v: "0n-_kw1uMTY" , n: "Os Cavaleiros do Zodíaco" }                                               // Cavaleiros do Zodíaco
   ],
   filmes: [
-    { v: "9Mpx3p8L5Eo" },                                              // A Viagem de Dexter (1999)
-    { v: "mKhEEFyCMik" },                                              // Contos de Natal do Pernalonga (1979)
-    { v: "8ryl2cD8KLk" }                                               // Cavaleiros: Saga do Santuário
+    { v: "9Mpx3p8L5Eo" , n: "A Viagem de Dexter" },                                              // A Viagem de Dexter (1999)
+    { v: "mKhEEFyCMik" , n: "Os Contos de Natal do Pernalonga" },                                              // Contos de Natal do Pernalonga (1979)
+    { v: "8ryl2cD8KLk" , n: "Cavaleiros do Zodíaco: Saga do Santuário" }                                               // Cavaleiros: Saga do Santuário
   ],
   toonami: [
-    { v: "0n-_kw1uMTY" }, { v: "LhG4U9alPwk" }, { v: "eB8IMc8222w" }
+    { v: "0n-_kw1uMTY" , n: "Os Cavaleiros do Zodíaco" }, { v: "LhG4U9alPwk" , n: "Batman: A Série Animada" }
   ],
-  // Intervalos: coletâneas longas; o canal toca um trecho sorteado de cada uma.
+  // Intervalos: só coletâneas de comerciais de PRODUTOS dos anos 2000 (sem chamadas de outros desenhos).
+  // As vinhetas "Agora", "A seguir" e "Já volta" são desenhadas pelo próprio site, a partir da grade.
   comerciais: [
-    { v: "Al6WGcv6LTg" }, { v: "ASxmrLDjJiU" }, { v: "juDMTJB1PdI" },
-    { v: "Dl4vFSdaUg0" }, { v: "cd5GcCVRCIs" }, { v: "H5NiCpkLBaE" }
+    { v: "juDMTJB1PdI" }, { v: "Dl4vFSdaUg0" }
   ],
+  // Vinhetas reais da época "Powerhouse" (1999–2003): só as de identidade do canal, tocadas em trechos curtos.
+  // Ficam de fora as eras posteriores (City, Toonix) e as chamadas "vem aí" de outros desenhos.
   vinhetas: [
-    { v: "QF0keU2_SoM" }, { v: "_ObI2L6pJg4" }, { v: "8uckK50j4Yo" },
-    { v: "HI0rp3lBad8" }, { v: "GGxKdl4TcDc" }, { v: "cf7DrNuNejU" }
+    { v: "QF0keU2_SoM" }, { v: "_ObI2L6pJg4" }
   ]
 };
 

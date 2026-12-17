@@ -63,6 +63,19 @@
   #guiaInfo .t { font-family: "Arial Black", Arial, sans-serif; font-size: 3vh; }
   #guiaInfo .s { color: #ccc; font-size: 2.2vh; margin-top: 1vh; }
 
+  /* vinhetas feitas pelo site (mostradas com o player escondido, nunca por cima dele) */
+  #vinheta { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: space-between; background: #000; z-index: 4; }
+  body.vinheta #vinheta { display: flex; }
+  body.vinheta #palco { visibility: hidden; }
+  body.vinheta #logo, body.vinheta #tarja { opacity: 0; }
+  #vinheta .xadrez { animation: corre 1.2s linear infinite; }
+  @keyframes corre { to { background-position: 6.4vh 0; } }
+  #vinheta .meio { text-align: center; padding: 0 6vw; }
+  #vinheta .rot { display: inline-block; background: #fff; color: #000; font-size: 5vh; padding: .6vh 2.4vh; transform: scale(0); animation: pop .35s .1s forwards; }
+  #vinheta .nome { font-size: 11vh; line-height: 1.02; margin-top: 3vh; letter-spacing: -0.02em; opacity: 0; animation: sobe .45s .35s forwards; }
+  #vinheta .sub { font-family: Arial, sans-serif; font-size: 3.6vh; color: var(--amarelo); margin-top: 3vh; opacity: 0; animation: sobe .45s .6s forwards; }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes sobe { from { opacity: 0; transform: translateY(4vh); } to { opacity: 1; transform: none; } }
   #aviso { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); background: #fff; color: #000; padding: 1vh 2vh; font-size: 2.2vh; display: none; z-index: 6; }
 </style>
 </head>
@@ -102,6 +115,7 @@
   <div id="lista"></div>
 </div>
 <div id="guiaInfo"><div class="t" id="giT"></div><div class="s" id="giS"></div></div>
+<div id="vinheta" aria-live="polite"><div class="xadrez"></div><div class="meio"><span class="rot" id="vRot"></span><div class="nome" id="vNome"></div><div class="sub" id="vSub"></div></div><div class="xadrez"></div></div>
 <div id="aviso"></div>
 
 <script src="conteudo.js"></script>
@@ -109,6 +123,7 @@
 (function () {
   "use strict";
   var GRADE = window.GRADE, CONT = window.CONTEUDO;
+  var ultimoBloco = null;
   var player = null, ligado = false, atual = null, fila = [], tocados = [], vigia = null, primeiro = true;
   var cache = lerCache();
 
@@ -150,11 +165,9 @@
     var ini = Math.max(0, Math.floor(Math.random() * Math.max(1, d - len - 5)));
     return { tipo: tipo, entrada: e, ini: ini, fim: Math.floor(ini + len) };
   }
-  function montarIntervalo() {
-    fila.push(trecho(CONT.vinhetas, 12, 20, "intervalo"));
-    fila.push(trecho(CONT.comerciais, 90, 150, "intervalo"));
-    fila.push(trecho(CONT.vinhetas, 10, 15, "intervalo"));
-  }
+  function vinheta(rot, nome, sub, seg) { return { tipo: "vinheta", rot: rot, nome: nome, sub: sub || "", seg: seg }; }
+  function nomeDe(e, b) { return (e && e.n) || b.nome; }
+
   function montarPrograma() {
     var b = blocoAgora();
     var e = escolher(CONT[b.conteudo] || CONT.boomerang);
@@ -163,14 +176,24 @@
       var d = cache.dur[e.v] || 420;
       p.ini = Math.floor(Math.random() * d * 0.6);
     }
-    primeiro = false;
+    return p;
+  }
+  // Sequência fiel à grade:
+  //   fim do desenho -> "Já volta" -> comerciais -> (bloco novo? "Agora: <bloco>") -> "A seguir: <desenho que vai passar>" -> desenho
+  function montarSequencia() {
+    var p = montarPrograma(), b = p.bloco;
+    if (primeiro) { primeiro = false; ultimoBloco = b.nome; fila.push(p); return; }
+    var prox = proximoBloco();
+    fila.push(vinheta("JÁ VOLTA", b.nome, "Depois: " + nomeDe(p.entrada, b), 4));
+    fila.push(trecho(CONT.comerciais, 60, 110, "intervalo"));
+    if (b.nome !== ultimoBloco) fila.push(vinheta("AGORA", b.nome, "Até " + prox.h + " · depois: " + prox.nome, 6));
+    if (CONT.vinhetas && CONT.vinhetas.length) fila.push(trecho(CONT.vinhetas, 8, 12, "intervalo"));
+    fila.push(vinheta("A SEGUIR", nomeDe(p.entrada, b), b.nome, 5));
+    ultimoBloco = b.nome;
     fila.push(p);
   }
   function proximo() {
-    if (!fila.length) {
-      if (atual && atual.tipo === "programa") montarIntervalo();
-      montarPrograma();
-    }
+    if (!fila.length) montarSequencia();
     tocar(fila.shift());
   }
 
@@ -178,13 +201,24 @@
   function tocar(item) {
     atual = item;
     clearTimeout(vigia);
-    document.body.classList.toggle("intervalo", item.tipo === "intervalo");
+    document.body.classList.toggle("intervalo", item.tipo !== "programa");
+    document.body.classList.toggle("vinheta", item.tipo === "vinheta");
+    if (item.tipo === "vinheta") {
+      try { player.pauseVideo(); } catch (e) {}
+      var box = document.getElementById("vinheta").querySelector(".meio");
+      document.getElementById("vRot").textContent = item.rot;
+      document.getElementById("vNome").textContent = item.nome;
+      document.getElementById("vSub").textContent = item.sub;
+      var c = box.cloneNode(true); box.parentNode.replaceChild(c, box); // reinicia a animação
+      vigia = setTimeout(proximo, item.seg * 1000);
+      return;
+    }
     var e = item.entrada;
     lembrar(chave(e));
     if (e.list) {
       var ids = cache.pl[e.list];
       if (ids && ids.length) {
-        e = { v: sorteia(ids) }; item.entrada = e;
+        e = { v: sorteia(ids), n: e.n }; item.entrada = e;
       } else {
         item.esperandoLista = e.list;
         player.cuePlaylist({ list: e.list, listType: "playlist" });
@@ -206,7 +240,7 @@
       if (ids.length) { cache.pl[atual.esperandoLista] = ids; salvar(); }
       atual.esperandoLista = null;
       if (!ids.length) return pular();
-      atual.entrada = { v: sorteia(ids) };
+      atual.entrada = { v: sorteia(ids), n: atual.entrada.n };
       clearTimeout(vigia);
       player.loadVideoById({ videoId: atual.entrada.v, startSeconds: 0 });
       vigia = setTimeout(pular, 15000);
@@ -253,8 +287,8 @@
   var tarjaTimer = null;
   function mostrarTarja() {
     var b = blocoAgora(), n = proximoBloco();
-    var titulo = "";
-    try { titulo = (player.getVideoData() || {}).title || ""; } catch (e) {}
+    var titulo = (atual && atual.entrada && atual.entrada.n) || "";
+    if (!titulo) { try { titulo = (player.getVideoData() || {}).title || ""; } catch (e) {} }
     document.getElementById("tBloco").textContent = b.nome;
     document.getElementById("tTitulo").textContent = titulo;
     document.getElementById("tSeguir").textContent = "A SEGUIR " + n.h + " · " + n.nome;
