@@ -28,7 +28,13 @@ window.CONTEUDO = {
   cartoons: [
     { v: "d99lVZXc56U", n: "O Laboratório de Dexter" }, { v: "-59ZNDmBjNA", n: "O Laboratório de Dexter" },
     { v: "rAxePCJrblM", n: "O Laboratório de Dexter" },
-    { v: "inMCrHPk4zk", n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA", n: "Coragem, o Cão Covarde" }
+    { v: "inMCrHPk4zk", n: "Coragem, o Cão Covarde" }, { v: "Dkf6fRQkshA", n: "Coragem, o Cão Covarde" },
+    { v: "QvnJgfCUqsM", n: "Coragem, o Cão Covarde" }, { v: "6nPDdMtUYqM", n: "Coragem, o Cão Covarde" },
+    { v: "zsegDRp72-Y", n: "Johnny Bravo" },                                            // 18 curtas dublados
+    { v: "tNi9mLlJRyY", n: "A Vaca e o Frango" }, { v: "ciOD6e1fblo", n: "A Vaca e o Frango" },
+    { v: "2o-xoDOoh68", n: "A Vaca e o Frango" }, { v: "1fYxAMivyH0", n: "A Vaca e o Frango" },
+    { v: "g2A3-rndTIo", n: "Du, Dudu e Edu" }, { v: "UzyozH8xODE", n: "Du, Dudu e Edu" },
+    { v: "IQ2TPcu9ens", n: "Du, Dudu e Edu" }
   ],
   acao: [
     { v: "LhG4U9alPwk", n: "Batman: A Série Animada" },                                 // Batman: A Série Animada (1992)
