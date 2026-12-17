@@ -6,34 +6,36 @@
 //  Vídeo que sair do ar ou não permitir incorporação é pulado sozinho.
 // ============================================================================
 window.CONTEUDO = {
+  // Só desenhos clássicos (anos 60 a 2000). Nada de versões novas.
   pequenino: [
-    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8" },
-    { v: "EYnhOkPrV9g" }, { v: "ceLzXf16j4Q" }
+    { list: "PLhmtgjnlGEKHmH2HVVR7akltE2R5A2-X8" }, // Baby Looney Tunes (2002)
+    { v: "ceLzXf16j4Q" }
   ],
   boomerang: [
-    { list: "PL3xmbRfwl4FGi-ld7iY3Y9dHSPqquPy5L" }, // Tom & Jerry em Português (WB Kids Brasil)
-    { list: "PL3xmbRfwl4FE50eqHhVyoiYtQf0i9sOLg" }, // Scooby-Doo! em Português (WB Kids Brasil)
-    { v: "yCN7JEfDFtM" }, { v: "0S0L-iqUM-4" }, { v: "DzUngmgzVRY" },
-    { v: "K5OaMRiMcQk" }, { v: "FWHnmiP_W-8" }, { v: "AFPi4nwogPI" }, { v: "SvFxkrnVm4I" }
+    { v: "HJ_cEKJHJEU" }, { v: "cUtsXrpS5uc" },                     // Tom e Jerry clássico
+    { v: "IWQsSYwMN_Q" }, { v: "T2Xgiuz5BzA" }, { v: "8jzDrV52pAI" }, { v: "GXU67IEKuqA" }, // Os Flintstones
+    { v: "4OcDrCLXgyE" }                                               // Os Rubbles
   ],
   acme: [
-    { list: "PL3xmbRfwl4FF-f5-02tPObfGdp47J5lRP" }, // Looney Tunes em Português (WB Kids Brasil)
-    { v: "oJdHD8OrEq4" }, { v: "2xbr05UaQdE" }, { v: "wEYRU2F-qdM" }, { v: "4AH1EsFGqBM" },
-    { v: "6okP_TA32VM" }, { v: "aL-s-LexxL8" }, { v: "7HY2z4-0VmU" }, { v: "inHVdgw4Nc4" }
+    { v: "rO7YhuWNr4k" }, { v: "ljplx8kdrFk" }, { v: "em3ipRaORxE" }, { v: "1JUo0sxVGNQ" },
+    { v: "YH7LxrKir0c" }, { v: "dsHnuwVP5ms" }, { v: "ltW0rfAw1QA" }   // Looney Tunes, dublagem antiga
   ],
   cartoons: [
-    { v: "RIG273kj1PE" }, { v: "KlTD1Ss2QU0" }, { v: "f3iSZQLtnQ4" }, { v: "AKskM646w_8" },
-    { v: "NxsSUevp82w" }, { v: "ybuhigbjdks" }, { v: "gGGkOpz-04w" }, { v: "Gm9YT8iStyU" },
-    { v: "tpF5fRKhLNE" }, { v: "VyrSz3wuuyk" }
+    { list: "PLkA_8SodsW3dBobIrQ8HGsZjf-gewy0qp" },                   // Meninas Superpoderosas (1998-2005)
+    { v: "f0gNLcpfnB0" }, { v: "d99lVZXc56U" }, { v: "-59ZNDmBjNA" }, { v: "rAxePCJrblM" }, // Laboratório de Dexter
+    { v: "inMCrHPk4zk" }, { v: "Dkf6fRQkshA" }                         // Coragem, o Cão Covarde
   ],
   acao: [
-    { v: "LhG4U9alPwk" }, { v: "TgJ0lHZKcB0" }, { v: "vPNs1Z1WVxo" }, { v: "uh4jisanQmM" }
+    { v: "LhG4U9alPwk" },                                              // Batman: A Série Animada
+    { v: "0n-_kw1uMTY" }                                               // Cavaleiros do Zodíaco
   ],
   filmes: [
-    { v: "cUtsXrpS5uc" }, { v: "blSn7Pdl7Uk" }, { v: "K3NrtIdbt3A" }, { v: "yWoKnKQoaN4" }, { v: "v74vhVyU51I" }
+    { v: "9Mpx3p8L5Eo" },                                              // A Viagem de Dexter (1999)
+    { v: "mKhEEFyCMik" },                                              // Contos de Natal do Pernalonga (1979)
+    { v: "8ryl2cD8KLk" }                                               // Cavaleiros: Saga do Santuário
   ],
   toonami: [
-    { v: "LhG4U9alPwk" }, { v: "vPNs1Z1WVxo" }, { v: "TgJ0lHZKcB0" }
+    { v: "0n-_kw1uMTY" }, { v: "LhG4U9alPwk" }, { v: "eB8IMc8222w" }
   ],
   // Intervalos: coletâneas longas; o canal toca um trecho sorteado de cada uma.
   comerciais: [
@@ -46,7 +48,7 @@ window.CONTEUDO = {
   ]
 };
 
-// Grade diária, horário de Brasília (começo de cada bloco).
+// Grade diária, na hora local do aparelho (começo de cada bloco).
 window.GRADE = [
   { h: "06:00", nome: "Mundo Pequenino",           conteudo: "pequenino" },
   { h: "08:00", nome: "Clube Boomerang",           conteudo: "boomerang" },

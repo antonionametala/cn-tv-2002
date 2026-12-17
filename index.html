@@ -72,7 +72,7 @@
   <div class="xadrez"></div>
   <div class="meio">
     <h1>TV 2002</h1>
-    <p>Desenhos, vinhetas e comerciais na grade de 2002, ao vivo pelo horário de Brasília.</p>
+    <p>Desenhos, vinhetas e comerciais na grade de 2002, ao vivo pela hora local.</p>
     <button id="btnLigar" class="foco" autofocus>▶ Ligar a TV</button>
     <p style="font-size:2.2vh;margin-top:4vh">OK: guia de programação &nbsp;·&nbsp; I: o que está passando &nbsp;·&nbsp; Voltar: fechar</p>
   </div>
@@ -98,7 +98,7 @@
 <div id="guia" role="dialog" aria-modal="false" aria-label="Guia de programação">
   <div class="xadrez" style="margin:-5vh -3vw 3vh"></div>
   <h2>Programação de hoje</h2>
-  <div class="dica">Setas para navegar · Voltar para fechar · horário de Brasília</div>
+  <div class="dica">Setas para navegar · Voltar para fechar · hora local</div>
   <div id="lista"></div>
 </div>
 <div id="guiaInfo"><div class="t" id="giT"></div><div class="s" id="giS"></div></div>
@@ -109,17 +109,13 @@
 (function () {
   "use strict";
   var GRADE = window.GRADE, CONT = window.CONTEUDO;
-  var TZ = "America/Sao_Paulo";
   var player = null, ligado = false, atual = null, fila = [], tocados = [], vigia = null, primeiro = true;
   var cache = lerCache();
 
-  // ---------------------------------------------------------- relógio de Brasília
-  function minutosBrasilia(d) {
-    var p = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false })
-      .formatToParts(d || new Date());
-    var h = +p.find(function (x) { return x.type === "hour"; }).value % 24;
-    var m = +p.find(function (x) { return x.type === "minute"; }).value;
-    return h * 60 + m;
+  // ---------------------------------------------------------- relógio (hora local)
+  function minutosBrasilia(d) { // hora local do aparelho
+    d = d || new Date();
+    return d.getHours() * 60 + d.getMinutes();
   }
   function paraMin(hhmm) { var a = hhmm.split(":"); return (+a[0]) * 60 + (+a[1]); }
   var ordenada = GRADE.map(function (b, i) { return { i: i, ini: paraMin(b.h) }; }).sort(function (a, b) { return a.ini - b.ini; });
