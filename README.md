@@ -1,4 +1,4 @@
-# Canal TV 2002
+# Cartoon Netold
 
 Canal de TV pessoal, estilo 2002, que toca vídeos públicos do YouTube pelo player oficial incorporado, seguindo uma grade diária pelo horário de Brasília.
 

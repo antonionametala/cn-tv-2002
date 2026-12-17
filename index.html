@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Canal TV 2002</title>
+<title>Cartoon Netold</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4'/%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-  :root { --amarelo: #ffd400; --pw: min(100vw, calc(100vh * 4 / 3)); --ph: calc(var(--pw) * 3 / 4); }
+  :root { --amarelo: #ffd400; --pw: min(76vw, calc(100vh * 4 / 3)); --ph: calc(var(--pw) * 3 / 4); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
     font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; }
@@ -16,23 +16,39 @@
   .xadrez { height: 3.2vh; background:
       conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 6.4vh 6.4vh; }
 
-  /* ---------- tela de ligar ---------- */
-  #ligar { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; z-index: 5; background: #000; }
-  #ligar .meio { text-align: center; padding: 0 5vw; }
-  #ligar h1 { font-size: 12vh; margin: 0; letter-spacing: -0.02em; }
-  #ligar p { font-family: Arial, sans-serif; font-size: 3.2vh; color: #ccc; margin: 2vh 0 5vh; }
+  /* ---------- tela inicial: Cartoon Netold ---------- */
+  #ligar { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh;
+    background: conic-gradient(#111 25%, #000 0 50%, #111 0 75%, #000 0) 0 0 / 16vh 16vh; animation: fundo 8s linear infinite; }
+  @keyframes fundo { to { background-position: 16vh 16vh; } }
+  .marca { display: flex; flex-direction: column; gap: 0; filter: drop-shadow(0 1.4vh 0 rgba(255,255,255,.12)); }
+  .marca .linha2 { display: flex; }
+  .marca span { width: 12vh; height: 12vh; display: flex; align-items: center; justify-content: center;
+    font-family: "Arial Black", Arial, sans-serif; font-size: 9vh; line-height: 1; text-transform: uppercase; }
+  .marca .linha2 span:nth-child(odd) { background: #000; color: #fff; }
+  .marca .linha2 span:nth-child(even) { background: #fff; color: #000; }
+  .marca .linha2.b span:nth-child(odd) { background: #fff; color: #000; }
+  .marca .linha2.b span:nth-child(even) { background: #000; color: #fff; }
+  .marca .linha2 span { opacity: 0; transform: rotateY(90deg); animation: vira .4s forwards; outline: .25vh solid #fff; outline-offset: -.25vh; }
+  @keyframes vira { to { opacity: 1; transform: none; } }
+  #ligar .info { display: flex; gap: 3vw; font-family: Arial, sans-serif; }
+  #ligar .info div { background: #fff; color: #000; padding: 1.4vh 2.2vw; min-width: 22vw; }
+  #ligar .info small { display: block; font-family: "Arial Black", Arial; font-size: 1.8vh; letter-spacing: .1em; }
+  #ligar .info b { display: block; font-family: "Arial Black", Arial; font-size: 3.4vh; margin-top: .4vh; }
+  #ligar .info i { font-style: normal; font-size: 2vh; color: #333; }
   button { font: inherit; }
-  #btnLigar { font-size: 4.5vh; padding: 2.2vh 6vh; background: #fff; color: #000; border: 0; border-radius: 1vh; cursor: pointer; }
-
+  #btnLigar { font-family: "Arial Black", Arial; font-size: 4.2vh; padding: 2vh 6vh; background: #ffd400; color: #000; border: .6vh solid #000;
+    box-shadow: 1vh 1vh 0 #fff; cursor: pointer; text-transform: uppercase; }
+  #btnLigar:focus-visible, #btnLigar.foco:focus { outline: .8vh solid #fff; outline-offset: .6vh; }
+  #ligar .dicas { font-family: Arial, sans-serif; font-size: 2.1vh; color: #bbb; }
   /* ---------- palco: player 4:3 centralizado, nada por cima dele ---------- */
   #palco { position: fixed; left: calc((100vw - var(--pw)) / 2); top: calc((100vh - var(--ph)) / 2);
     width: var(--pw); height: var(--ph); background: #000; transition: all .35s ease; }
   #player, #palco iframe { width: 100%; height: 100%; display: block; border: 0; }
 
   /* marca d'água: na faixa preta lateral, fora do player */
-  #logo { position: fixed; right: 2.2vw; bottom: 4vh; width: min(13vh, calc((100vw - var(--pw)) / 2 - 3vw)); opacity: .8; transition: opacity .4s; }
+  #logo { position: fixed; right: 2.2vw; bottom: 4vh; width: min(14vh, calc((100vw - var(--pw)) / 2 - 3vw)); opacity: .85; transition: opacity .4s; }
   #logo svg { width: 100%; height: auto; display: block; }
-  body.intervalo #logo, body.semfaixa #logo { opacity: 0; }
+  body.intervalo #logo { opacity: 0; }
 
   /* tarja "Agora / A seguir": na faixa preta esquerda */
   #tarja { position: fixed; left: 1.6vw; top: 6vh; width: calc((100vw - var(--pw)) / 2 - 3vw); opacity: 0; transition: opacity .5s; }
@@ -82,29 +98,31 @@
 <body>
 
 <div id="ligar">
-  <div class="xadrez"></div>
-  <div class="meio">
-    <h1>TV 2002</h1>
-    <p>Desenhos, vinhetas e comerciais na grade de 2002, ao vivo pela hora local.</p>
-    <button id="btnLigar" class="foco" autofocus>▶ Ligar a TV</button>
-    <p style="font-size:2.2vh;margin-top:4vh">OK: guia de programação &nbsp;·&nbsp; I: o que está passando &nbsp;·&nbsp; Voltar: fechar</p>
+  <div class="marca" aria-label="Cartoon Netold">
+    <div class="linha2"><span>C</span><span>A</span><span>R</span><span>T</span><span>O</span><span>O</span><span>N</span></div>
+    <div class="linha2 b"><span>N</span><span>E</span><span>T</span><span>O</span><span>L</span><span>D</span></div>
   </div>
-  <div class="xadrez"></div>
+  <div class="info">
+    <div><small>NO AR AGORA</small><b id="hAgora"></b><i id="hAgoraH"></i></div>
+    <div><small>A SEGUIR</small><b id="hSeguir"></b><i id="hSeguirH"></i></div>
+  </div>
+  <button id="btnLigar" class="foco" autofocus>▶ Ligar a TV</button>
+  <div class="dicas">OK: guia de programação · I: o que está passando · Voltar: fechar</div>
 </div>
 
 <div id="palco"><div id="player"></div></div>
 
 <div id="logo" aria-hidden="true">
-  <svg viewBox="0 0 120 120">
-    <rect x="0" y="0" width="120" height="120" rx="10" fill="#000" stroke="#fff" stroke-width="5"/>
-    <rect x="16" y="16" width="44" height="40" fill="#fff"/><rect x="60" y="56" width="44" height="40" fill="#fff"/>
-    <text x="38" y="47" font-family="Arial Black,Arial" font-size="30" text-anchor="middle" fill="#000">T</text>
-    <text x="82" y="87" font-family="Arial Black,Arial" font-size="30" text-anchor="middle" fill="#000">V</text>
-    <text x="38" y="87" font-family="Arial Black,Arial" font-size="17" text-anchor="middle" fill="#fff">20</text>
-    <text x="82" y="47" font-family="Arial Black,Arial" font-size="17" text-anchor="middle" fill="#fff">02</text>
+  <svg viewBox="0 0 120 84">
+    <g font-family="Arial Black,Arial" font-size="30" text-anchor="middle">
+      <rect x="0" y="0" width="40" height="40" fill="#000" stroke="#fff" stroke-width="3"/><text x="20" y="31" fill="#fff">C</text>
+      <rect x="40" y="0" width="40" height="40" fill="#fff"/><text x="60" y="31" fill="#000">N</text>
+      <rect x="0" y="44" width="40" height="40" fill="#fff"/><text x="20" y="75" fill="#000">O</text>
+      <rect x="40" y="44" width="40" height="40" fill="#000" stroke="#fff" stroke-width="3"/><text x="60" y="75" fill="#fff">L</text>
+      <rect x="80" y="44" width="40" height="40" fill="#fff"/><text x="100" y="75" fill="#000">D</text>
+    </g>
   </svg>
 </div>
-
 <div id="tarja"><span class="rotulo">AGORA</span><div class="bloco" id="tBloco"></div><div class="titulo" id="tTitulo"></div><div class="seguir" id="tSeguir"></div></div>
 <div id="relogio"></div>
 
@@ -192,6 +210,45 @@
     ultimoBloco = b.nome;
     fila.push(p);
   }
+  // ---------------------------------------------------------- intervalos no meio do episódio
+  // Pontos exatos: em conteudo.js, { v: "...", n: "...", b: [660, 1320] } (segundos).
+  // Sem pontos exatos: um intervalo a cada ~11 min (a duração de um segmento de desenho da época).
+  var relogioQuebra = null;
+  function semLegenda() {
+    try { player.unloadModule("captions"); } catch (e) {}
+    try { player.unloadModule("cc"); } catch (e) {}
+    try { player.setOption("captions", "track", {}); } catch (e) {}
+  }
+  function prepararQuebras(item) {
+    if (item.quebras) return;
+    var e = item.entrada, d = player.getDuration() || 0;
+    var pts = [];
+    if (e && e.b && e.b.length) pts = e.b.slice();
+    else if (d >= 15 * 60) {
+      var n = Math.round(d / 660); // segmentos de ~11 min
+      for (var k = 1; k < n; k++) pts.push(Math.round(d * k / n));
+    }
+    item.quebras = pts.filter(function (t) { return t > (item.ini || 0) + 60 && t < d - 60; });
+    clearInterval(relogioQuebra);
+    relogioQuebra = setInterval(function () { checarQuebra(item); }, 1000);
+  }
+  function checarQuebra(item) {
+    if (atual !== item || !item.quebras || !item.quebras.length) return;
+    var t = 0; try { t = player.getCurrentTime(); } catch (e) { return; }
+    if (t < item.quebras[0]) return;
+    item.quebras.shift();
+    clearInterval(relogioQuebra);
+    var b = item.bloco, nome = nomeDe(item.entrada, b);
+    var volta = { tipo: "programa", entrada: item.entrada, bloco: b, ini: Math.max(0, Math.floor(t) - 2),
+                  quebras: item.quebras, anunciado: true, retomada: true };
+    fila.unshift(
+      vinheta("JÁ VOLTA", nome, b.nome, 4),
+      trecho(CONT.comerciais, 60, 110, "intervalo"),
+      vinheta("VOLTAMOS", nome, b.nome, 3),
+      volta);
+    proximo();
+  }
+
   function proximo() {
     if (!fila.length) montarSequencia();
     tocar(fila.shift());
@@ -203,6 +260,7 @@
     clearTimeout(vigia);
     document.body.classList.toggle("intervalo", item.tipo !== "programa");
     document.body.classList.toggle("vinheta", item.tipo === "vinheta");
+    if (item.tipo !== "programa") clearInterval(relogioQuebra);
     if (item.tipo === "vinheta") {
       try { player.pauseVideo(); } catch (e) {}
       var box = document.getElementById("vinheta").querySelector(".meio");
@@ -248,6 +306,11 @@
     }
     if (s === YT.PlayerState.PLAYING) {
       clearTimeout(vigia);
+      semLegenda();
+      if (atual && atual.tipo === "programa") {
+        if (atual.retomada && atual.quebras) { clearInterval(relogioQuebra); var it = atual; relogioQuebra = setInterval(function () { checarQuebra(it); }, 1000); }
+        else prepararQuebras(atual);
+      }
       var v = atual && atual.entrada && atual.entrada.v, d = player.getDuration();
       if (v && d > 0 && cache.dur[v] !== Math.round(d)) { cache.dur[v] = Math.round(d); salvar(); }
       if (atual && atual.tipo === "programa" && !atual.anunciado) { atual.anunciado = true; mostrarTarja(); }
@@ -265,7 +328,7 @@
   function criarPlayer() {
     player = new YT.Player("player", {
       width: "100%", height: "100%",
-      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3,
+      playerVars: { cc_load_policy: 0, cc_lang_pref: 'pt', hl: 'pt-BR', autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3,
         origin: location.origin, widget_referrer: location.href },
       events: {
         onReady: function () { player.unMute(); player.setVolume(100); proximo(); },
@@ -302,7 +365,7 @@
     var m = minutosBrasilia();
     document.getElementById("relogio").textContent =
       String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-    document.body.classList.toggle("semfaixa", (window.innerWidth - window.innerHeight * 4 / 3) < window.innerWidth * 0.12);
+    document.body.classList.toggle("semfaixa", window.innerWidth < 700);
   }
 
   function montarGuia() {
@@ -355,6 +418,9 @@
       abrirGuia(); ev.preventDefault();
     } else if (k === "i" || k === "I" || k === "Info" || k === "ArrowLeft" || k === "ArrowRight") {
       mostrarTarja(); ev.preventDefault();
+    } else if ((k === "m" || k === "M") && atual && atual.tipo === "programa") {
+      var seg = Math.floor(player.getCurrentTime());
+      aviso("Ponto de intervalo: " + atual.entrada.v + " em " + Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0") + " (" + seg + " s)");
     } else if (k === "Escape") {
       var t = document.getElementById("tarja");
       if (t.classList.contains("on")) { t.classList.remove("on"); ev.preventDefault(); }
@@ -393,6 +459,15 @@
   }
   document.getElementById("btnLigar").addEventListener("click", ligar);
   window.addEventListener("load", function () { document.getElementById("btnLigar").focus(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".marca span"), function (el, i) { el.style.animationDelay = (0.06 * i) + "s"; });
+  function telaInicial() {
+    var i = indiceBloco(minutosBrasilia()), a = GRADE[i], n = GRADE[(i + 1) % GRADE.length];
+    document.getElementById("hAgora").textContent = a.nome;
+    document.getElementById("hAgoraH").textContent = "desde " + a.h;
+    document.getElementById("hSeguir").textContent = n.nome;
+    document.getElementById("hSeguirH").textContent = "às " + n.h;
+  }
+  telaInicial(); setInterval(telaInicial, 30000);
   relogio(); setInterval(relogio, 15000);
   window.addEventListener("resize", relogio);
 
